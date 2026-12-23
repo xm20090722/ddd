@@ -220,6 +220,161 @@ h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(42px,11vw,76px);font-we
 .music-dialog-footer{display:flex;align-items:center;justify-content:space-between;margin-top:16px;color:#a18490;font-size:11px}
 #musicStop{border:1px solid #dfbdc9;border-radius:999px;background:#fff8;color:#a66b80;padding:7px 12px;font-size:11px}
 @media(prefers-reduced-motion:reduce){.music-modal,.music-dialog{transition:none}}
+/* ===== 第二页：Rap 押韵谜题 ===== */
+#rap{
+  align-items:center;
+  justify-content:center;
+  padding:28px 18px;
+  background:
+    radial-gradient(ellipse at 50% 42%,#fffaf7 0,#f8e5eb 55%,#efcdd9 100%);
+}
+
+.rap-wrap{
+  width:min(92vw,620px);
+  text-align:center;
+  position:relative;
+  z-index:1;
+}
+
+.rap-title{
+  font-family:Georgia,"Songti SC",serif;
+  font-size:clamp(34px,8vw,54px);
+  font-weight:500;
+  color:#bd6682;
+  margin:8px 0 6px;
+  text-shadow:0 3px 0 #fff8,0 8px 25px #bd668233;
+}
+
+.rap-sub{
+  font-family:cursive;
+  font-style:italic;
+  color:#a96c80;
+  margin:0 0 20px;
+  font-size:clamp(14px,3vw,18px);
+}
+
+.rap-card{
+  background:#fffaf4ef;
+  border:1px solid #ffffffd9;
+  border-radius:18px;
+  padding:clamp(18px,4vw,30px);
+  box-shadow:0 18px 50px #8c596522;
+  position:relative;
+  text-align:left;
+}
+
+.rap-card:before{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border:1px solid #e8c9c9;
+  border-radius:12px;
+  pointer-events:none;
+}
+
+.rap-line{
+  font-size:clamp(16px,4vw,20px);
+  line-height:1.9;
+  color:#6d4a58;
+  margin:0 0 12px;
+  font-weight:600;
+  position:relative;
+}
+
+.rap-question{
+  font-size:13px;
+  color:#a77b89;
+  letter-spacing:.08em;
+  margin:0 0 16px;
+  position:relative;
+}
+
+.rap-options{
+  display:grid;
+  gap:10px;
+  position:relative;
+}
+
+.rap-option{
+  width:100%;
+  text-align:left;
+  padding:13px 15px;
+  border:1px solid #e8cbd5;
+  border-radius:13px;
+  background:#fff9;
+  color:#654b58;
+  font-size:14px;
+  line-height:1.6;
+  transition:background .2s,border-color .2s,transform .15s;
+  position:relative;
+}
+
+.rap-option:hover{
+  background:#fff;
+  border-color:#d9a6b8;
+}
+
+.rap-option:active{
+  transform:scale(.99);
+}
+
+.rap-option:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.rap-option.right{
+  border-color:#c77992;
+  background:#fbeaf0;
+  box-shadow:0 0 0 3px #f7d6dc55;
+}
+
+.rap-option.wrong{
+  border-color:#e08a9e;
+  background:#fff0f3;
+  animation:rapShake .42s ease;
+}
+
+@keyframes rapShake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-6px)}
+  40%{transform:translateX(5px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(3px)}
+}
+
+.rap-feedback{
+  min-height:1.8em;
+  margin:14px 0 0;
+  font-size:13px;
+  color:#a77b89;
+  position:relative;
+}
+
+.rap-feedback.ok{
+  color:#b65f7d;
+  font-weight:600;
+}
+
+.rap-feedback.no{
+  color:#c46a7f;
+}
+
+#rapNext{
+  margin-top:20px;
+}
+
+.primary:disabled{
+  opacity:.42;
+  cursor:not-allowed;
+  box-shadow:none;
+  transform:none;
+}
+
+@media(max-width:650px){
+  .rap-card{padding:18px 14px}
+  .rap-option{font-size:13px;padding:12px 13px}
+}
 </style>
 </head>
 <body>
@@ -247,9 +402,44 @@ h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(42px,11vw,76px);font-we
   <div class="kicker">리잉, 생일 축하해!</div>
   <h1>生日快乐</h1><p class="script">Happy Birthday</p>
   <div class="envelope" aria-hidden="true"></div>
-  <button class="primary" onclick="showPage('notes')">开启生日惊喜 ♡</button>
+  <button class="primary" onclick="showPage('rap')">开启生日惊喜 ♡</button>
   <div class="hint">准备好了吗？有一份小小的心意想送给你</div>
  </div>
+</section>
+<!-- ========== 第二页：Rap 押韵谜题 ========== -->
+<section class="page" id="rap">
+  <div class="rap-wrap">
+    <p class="kicker">RAP RIDDLE · 押韵密语</p>
+    <h2 class="rap-title">说唱谜题</h2>
+    <p class="rap-sub">补全这句祝福，选出最押韵的下句</p>
+
+    <div class="rap-card">
+      <p class="rap-line">“今天的主角是你，灯光都为你亮起”</p>
+      <p class="rap-question">下一句，怎么接最稳？</p>
+
+      <div class="rap-options" id="rapOptions">
+        <button class="rap-option" type="button" data-correct="1">
+          愿所有美好都奔向你，快乐永远不停息
+        </button>
+        <button class="rap-option" type="button" data-correct="0">
+          蛋糕甜得像云朵，蜡烛吹灭许个愿
+        </button>
+        <button class="rap-option" type="button" data-correct="0">
+          朋友们围在身边，笑声飘满房间
+        </button>
+        <button class="rap-option" type="button" data-correct="0">
+          新的一岁慢慢走，把烦恼都留在身后
+        </button>
+      </div>
+
+      <p class="rap-feedback" id="rapFeedback"></p>
+    </div>
+
+    <button class="primary" id="rapNext" type="button" onclick="showPage('notes')" disabled>
+      答对继续 ♡
+    </button>
+    <div class="hint">提示：注意句尾的韵脚</div>
+  </div>
 </section>
 <section class="page" id="notes">
  <div class="notes-wrap">
@@ -892,6 +1082,54 @@ let stopGalaxy  = function(){};
     setTimeout(startGalaxy, 60);
   }
 })();
+/* ===== Rap 押韵谜题 ===== */
+function resetRapPuzzle() {
+  const options = document.querySelectorAll('#rapOptions .rap-option');
+  options.forEach(function (btn) {
+    btn.disabled = false;
+    btn.classList.remove('right', 'wrong');
+  });
+
+  const fb = document.getElementById('rapFeedback');
+  if (fb) {
+    fb.textContent = '';
+    fb.className = 'rap-feedback';
+  }
+
+  const next = document.getElementById('rapNext');
+  if (next) next.disabled = true;
+}
+
+document.querySelectorAll('#rapOptions .rap-option').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    if (btn.disabled) return;
+
+    const ok = btn.dataset.correct === '1';
+    const fb = document.getElementById('rapFeedback');
+
+    if (ok) {
+      btn.classList.add('right');
+      fb.textContent = 'Punchline 稳了！韵脚落在「i」上，Flow 很顺。';
+      fb.className = 'rap-feedback ok';
+
+      document.querySelectorAll('#rapOptions .rap-option').forEach(function (b) {
+        if (b !== btn) b.disabled = true;
+      });
+
+      document.getElementById('rapNext').disabled = false;
+    } else {
+      btn.classList.add('wrong');
+      fb.textContent = '韵脚没踩稳，再听一遍 Flow，换个选项试试。';
+      fb.className = 'rap-feedback no';
+
+      setTimeout(function () {
+        btn.classList.remove('wrong');
+      }, 500);
+    }
+  });
+});
+
+resetRapPuzzle();
 </script>
 </body>
 </html>
