@@ -375,50 +375,6 @@ h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(42px,11vw,76px);font-we
   .rap-card{padding:18px 14px}
   .rap-option{font-size:13px;padding:12px 13px}
 }
-/* 彻底去掉按钮点击后的蓝框/蓝色高亮 */
-button,
-.rap-option,
-.music-option,
-.primary,
-.back,
-.open-letter,
-.music-toggle,
-.music-close,
-#musicStop {
-    -webkit-tap-highlight-color: transparent;
-    -webkit-touch-callout: none;
-    outline: none !important;
-    box-shadow: none;
-}
-
-button:focus,
-button:focus-visible,
-button:active,
-.rap-option:focus,
-.rap-option:focus-visible,
-.rap-option:active,
-.rap-option:focus-within {
-    outline: none !important;
-    box-shadow: none !important;
-    background-color: transparent;
-    -webkit-tap-highlight-color: transparent;
-}
-
-/* 保留答对/答错时的粉色样式，不被上面的 transparent 覆盖 */
-.rap-option.right,
-.rap-option.right:focus,
-.rap-option.right:active {
-    background: #fbeaf0 !important;
-    border-color: #c77992 !important;
-    box-shadow: 0 0 0 3px #f7d6dc55 !important;
-}
-
-.rap-option.wrong,
-.rap-option.wrong:focus,
-.rap-option.wrong:active {
-    background: #fff0f3 !important;
-    border-color: #e08a9e !important;
-}
 </style>
 </head>
 <body>
@@ -540,7 +496,7 @@ button:active,
 愿每一次成长都有收获，
 每一段相遇都值得珍惜，
 未来的日子也一直有快乐相伴。</p>
-  <p class="closing-sign">愿所有美好，都与你相遇。</p>
+  <p class="closing-sign">最后，祝你17岁生日快乐·😁</p>
  </article>
  <button class="back" onclick="showPage('letter')">← 返回上一封信</button>
 </section>
@@ -557,7 +513,7 @@ const LETTER_BODY = `亲爱的王丽莹小姐：
 愿未来的每一天，都有值得期待的事情。
 
 生日快乐，愿所有美好如期而至，所有的不幸通通远离。`;
-const LETTER_SIGN = "——你最好的铁子 ";
+const LETTER_SIGN = "——你最好的铁子";
 // ================================================
 document.getElementById("letterTitle").textContent=LETTER_TITLE;
 document.getElementById("letterBody").textContent=LETTER_BODY;
