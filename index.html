@@ -75,31 +75,66 @@ h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(42px,11vw,76px);font-we
 
 /* ===================== 3D 蛋糕（静止展示） ===================== */
 .cake-zoom{display:flex;justify-content:center;width:100%}
+/* ===================== 2D 蛋糕 ===================== */
+.cake-zoom{display:flex;justify-content:center;width:100%}
+
 .cake-scene{
   position:relative;
-  width:min(100%,360px);
-  height:340px;
-  perspective:1300px;
-  perspective-origin:50% 36%;
+  width:min(100%,300px);
+  height:auto;
+  perspective:none;
 }
+
 .cake-scene:before{
-  content:"";position:absolute;left:50%;top:46%;
-  width:330px;height:330px;margin:-165px 0 0 -165px;
-  background:radial-gradient(circle,rgba(185,205,255,.30) 0%,rgba(150,170,255,.1) 46%,transparent 72%);
-  filter:blur(12px);pointer-events:none;
-}
-.cake-tilt{
-  position:absolute;inset:0;
-  transform-style:preserve-3d;
-  transform:rotateX(-14deg);
-}
-.cake3d{
+  content:"";
   position:absolute;
-  left:50%;bottom:26px;
-  width:0;height:0;
-  transform-style:preserve-3d;
-  transform:rotateY(-16deg);
-  will-change:transform;
+  left:50%;top:48%;
+  width:270px;height:270px;
+  margin:-135px 0 0 -135px;
+  background:radial-gradient(circle,rgba(185,205,255,.26) 0%,rgba(150,170,255,.08) 50%,transparent 74%);
+  filter:blur(14px);
+  pointer-events:none;
+}
+
+.cake2d{
+  position:relative;
+  width:100%;
+  z-index:1;
+  filter:drop-shadow(0 16px 26px rgba(5,8,28,.45));
+}
+
+.cake2d svg{
+  display:block;
+  width:100%;
+  height:auto;
+  overflow:visible;
+}
+
+.flame2d{
+  transform-origin:160px 42px;
+  animation:flameFlicker2d .52s ease-in-out infinite alternate;
+}
+
+@keyframes flameFlicker2d{
+  from{transform:scale(1,1) rotate(-2deg);opacity:.92}
+  to{transform:scale(1.06,.94) rotate(2deg);opacity:1}
+}
+
+.twinkle2d{
+  animation:starTwinkle2d 2.8s ease-in-out infinite;
+}
+
+@keyframes starTwinkle2d{
+  0%,100%{opacity:.55}
+  50%{opacity:1}
+}
+
+@media(max-width:650px){
+  .cake-zoom{
+    transform:scale(.92);
+    transform-origin:center top;
+    margin:-10px 0 -30px;
+  }
 }
 
 .cake-seg{position:absolute;left:0;top:0}
@@ -459,10 +494,115 @@ h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(42px,11vw,76px);font-we
    <p class="small">今天的主角，值得所有美好。</p>
    <button class="open-letter" onclick="showPage('letter')">打开这封祝福信 ♡</button>
   </div>
-  <div class="cake-area">
+    <div class="cake-area">
    <div class="cake-zoom">
     <div class="cake-scene">
-     <div class="cake-tilt">
+     <div class="cake2d" aria-hidden="true">
+      <svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg">
+       <defs>
+        <radialGradient id="cakeGlow" cx="50%" cy="48%" r="50%">
+         <stop offset="0%" stop-color="#ffe6a6" stop-opacity=".35"/>
+         <stop offset="55%" stop-color="#b8a4ff" stop-opacity=".16"/>
+         <stop offset="100%" stop-color="#b8a4ff" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="layerBottom" x1="0" y1="0" x2="0" y2="1">
+         <stop offset="0%" stop-color="#b7a6ff"/>
+         <stop offset="100%" stop-color="#7f6fd4"/>
+        </linearGradient>
+        <linearGradient id="layerMid" x1="0" y1="0" x2="0" y2="1">
+         <stop offset="0%" stop-color="#f7c4d8"/>
+         <stop offset="100%" stop-color="#de85a8"/>
+        </linearGradient>
+        <linearGradient id="layerTop" x1="0" y1="0" x2="0" y2="1">
+         <stop offset="0%" stop-color="#fff7ec"/>
+         <stop offset="100%" stop-color="#ffd4e4"/>
+        </linearGradient>
+        <linearGradient id="frosting" x1="0" y1="0" x2="0" y2="1">
+         <stop offset="0%" stop-color="#ffffff"/>
+         <stop offset="100%" stop-color="#ffeaf3"/>
+        </linearGradient>
+        <linearGradient id="flameOuter" x1="0" y1="1" x2="0" y2="0">
+         <stop offset="0%" stop-color="#ff6a26"/>
+         <stop offset="55%" stop-color="#ffcd5a"/>
+         <stop offset="100%" stop-color="#fff8c9"/>
+        </linearGradient>
+        <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+         <feGaussianBlur stdDeviation="7"/>
+        </filter>
+       </defs>
+
+       <!-- 背景光晕 -->
+       <ellipse cx="160" cy="160" rx="138" ry="128" fill="url(#cakeGlow)"/>
+
+       <!-- 盘子 -->
+       <ellipse cx="160" cy="264" rx="118" ry="20" fill="#0b1030" opacity=".45"/>
+       <ellipse cx="160" cy="258" rx="112" ry="18" fill="#e9e4ff" opacity=".82"/>
+       <ellipse cx="160" cy="255" rx="98" ry="13" fill="#fff8fd" opacity=".9"/>
+
+       <!-- 底层 -->
+       <rect x="64" y="196" width="192" height="62" rx="14" fill="url(#layerBottom)"/>
+       <path d="M64 206 Q76 222 88 206 Q100 222 112 206 Q124 222 136 206 Q148 222 160 206 Q172 222 184 206 Q196 222 208 206 Q220 222 232 206 Q244 222 256 206 L256 194 L64 194 Z" fill="url(#frosting)"/>
+       <!-- 底层糖针 -->
+       <g fill="#ffe6a6" opacity=".9">
+        <circle cx="88" cy="232" r="2.2"/><circle cx="118" cy="242" r="2"/>
+        <circle cx="150" cy="230" r="2.3"/><circle cx="186" cy="242" r="2"/>
+        <circle cx="220" cy="232" r="2.2"/><circle cx="240" cy="246" r="1.8"/>
+       </g>
+       <g fill="#ffd1e6" opacity=".9">
+        <circle cx="104" cy="246" r="1.8"/><circle cx="168" cy="244" r="2"/>
+        <circle cx="204" cy="228" r="1.8"/><circle cx="132" cy="232" r="1.7"/>
+       </g>
+
+       <!-- 中层 -->
+       <rect x="90" y="136" width="140" height="60" rx="12" fill="url(#layerMid)"/>
+       <path d="M90 146 Q101 160 112 146 Q123 160 134 146 Q145 160 156 146 Q167 160 178 146 Q189 160 200 146 Q211 160 222 146 L222 134 L90 134 Z" fill="url(#frosting)"/>
+       <!-- 中层糖针 -->
+       <g fill="#fff4c4" opacity=".95">
+        <circle cx="112" cy="170" r="1.9"/><circle cx="142" cy="176" r="2"/>
+        <circle cx="174" cy="168" r="1.8"/><circle cx="204" cy="176" r="2"/>
+       </g>
+       <g fill="#a99bf0" opacity=".9">
+        <circle cx="128" cy="182" r="1.8"/><circle cx="158" cy="166" r="1.7"/>
+        <circle cx="190" cy="182" r="1.8"/>
+       </g>
+
+       <!-- 顶层 -->
+       <rect x="116" y="88" width="88" height="48" rx="10" fill="url(#layerTop)"/>
+       <path d="M116 97 Q125 109 134 97 Q143 109 152 97 Q161 109 170 97 Q179 109 188 97 Q197 109 204 97 L204 86 L116 86 Z" fill="#ffffff"/>
+       <!-- 顶部珍珠/星星装饰 -->
+       <g fill="#ffe6a6">
+        <circle cx="130" cy="108" r="2.2"/>
+        <circle cx="146" cy="120" r="2"/>
+        <circle cx="176" cy="118" r="2"/>
+        <circle cx="192" cy="106" r="2.2"/>
+       </g>
+
+       <!-- 蜡烛 -->
+       <rect x="154" y="48" width="12" height="42" rx="4" fill="#f2a7bd"/>
+       <path d="M154 56 L166 50 M154 66 L166 60 M154 76 L166 70 M154 86 L166 80" stroke="#fff2f7" stroke-width="2.2" opacity=".8"/>
+       <line x1="160" y1="48" x2="160" y2="41" stroke="#5d4a6b" stroke-width="2" stroke-linecap="round"/>
+
+       <!-- 火焰光晕 -->
+       <circle cx="160" cy="28" r="20" fill="#ffcf6b" opacity=".34" filter="url(#softGlow)"/>
+       <!-- 火焰 -->
+       <g class="flame2d">
+        <path d="M160 44 C152 38 151 28 156 19 C158 23 160 21 161 15 C167 23 170 33 165 40 C163 43 161 44 160 44 Z" fill="url(#flameOuter)"/>
+        <path d="M160 41 C156 37 156 31 159 25 C161 29 163 34 161 39 Z" fill="#fffdf0"/>
+       </g>
+
+       <!-- 周围星光 -->
+       <g fill="#ffe6a6" class="twinkle2d">
+        <path d="M74 88 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z"/>
+        <path d="M246 112 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/>
+        <path d="M228 62 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z"/>
+        <circle cx="90" cy="122" r="2"/>
+        <circle cx="236" cy="150" r="2.2"/>
+       </g>
+      </svg>
+     </div>
+
+     <!-- 保留隐藏占位，防止原 3D 蛋糕脚本找不到 #cake3d 报错 -->
+     <div class="cake-tilt" style="display:none">
       <div class="cake3d" id="cake3d"></div>
      </div>
     </div>
